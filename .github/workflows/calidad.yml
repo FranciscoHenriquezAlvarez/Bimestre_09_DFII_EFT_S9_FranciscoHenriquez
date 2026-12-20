@@ -1,0 +1,164 @@
+name: Calidad de código - Lecturas para Todos
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Validación integral del frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24.21.0'
+          cache: npm
+
+      - name: Verificar versiones del entorno
+        run: |
+          node --version
+          npm --version
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validar calidad del código con ESLint
+        run: npm run lint -- --max-warnings=0
+
+      - name: Auditar todas las dependencias
+        run: npm audit
+
+      - name: Auditar dependencias de producción
+        run: npm audit --omit=dev
+
+      - name: Ejecutar Jest y verificar cobertura
+        run: npm run test:coverage
+
+      - name: Verificar navegador Chrome
+        run: google-chrome --version
+
+      - name: Verificar instalación de Cypress
+        run: npx cypress verify
+
+      - name: Compilar aplicación instrumentada para cobertura E2E
+        run: npm run build:coverage
+
+      - name: Verificar instrumentación de cobertura E2E
+        run: |
+          if ! grep -R -q '__coverage__' dist-coverage/assets/; then
+            echo "Error: no se encontró instrumentación de cobertura E2E."
+            exit 1
+          fi
+
+          echo "Validación correcta: instrumentación E2E disponible."
+
+      - name: Ejecutar pruebas End-to-End y verificar cobertura
+        run: |
+          npm run preview:coverage -- --host localhost > vite.log 2>&1 &
+          SERVIDOR_PID=$!
+
+          trap 'kill "$SERVIDOR_PID" 2>/dev/null || true' EXIT
+
+          for intento in {1..60}; do
+            if curl --fail --silent http://localhost:5173/ > /dev/null; then
+              break
+            fi
+
+            sleep 1
+          done
+
+          curl --fail --silent http://localhost:5173/ > /dev/null
+
+          npm run test:e2e
+
+      - name: Verificar informes de cobertura E2E
+        run: |
+          test -s coverage-e2e/index.html
+          test -s coverage-e2e/coverage-final.json
+          test -s coverage-e2e/coverage-summary.json
+          test -s coverage-e2e/lcov.info
+
+          echo "Validación correcta: informes de cobertura E2E disponibles."
+
+      - name: Compilar aplicación para producción
+        run: npm run build
+
+      - name: Verificar aislamiento de los mecanismos de prueba
+        run: |
+          if grep -R -q 'lecturasParaTodosMocks' dist/; then
+            echo "Error: se encontraron mecanismos de prueba en producción."
+            exit 1
+          fi
+
+          if grep -R -E -q '__coverage__|cov_[a-zA-Z0-9]+\(' dist/assets/; then
+            echo "Error: se encontró instrumentación de cobertura en producción."
+            exit 1
+          fi
+
+          echo "Validación correcta: mecanismos de prueba e instrumentación ausentes en producción."
+
+      - name: Verificar recursos de producción
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/favicon.svg
+          test -s dist/mockServiceWorker.js
+
+          if [ -n "$(find dist -type f -name '*.map' -print -quit)" ]; then
+            echo "Error: se encontraron mapas de código fuente en producción."
+            exit 1
+          fi
+
+          echo "Validación correcta: recursos de producción disponibles."
+
+      - name: Guardar informe de cobertura Jest
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cobertura-jest
+          path: coverage/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Guardar informe de cobertura Cypress
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cobertura-cypress
+          path: coverage-e2e/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Guardar capturas de errores de Cypress
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: errores-cypress
+          path: cypress/screenshots/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Guardar registro del servidor Vite
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: registro-vite
+          path: vite.log
+          retention-days: 30
+          if-no-files-found: ignore
