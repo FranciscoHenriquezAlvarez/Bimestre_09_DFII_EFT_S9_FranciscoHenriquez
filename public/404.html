@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturas para Todos</title>
+
+    <script>
+      const base = '/Bimestre_09_DFII_EFT_S9_FranciscoHenriquez/';
+
+      if (location.pathname.startsWith(base)) {
+        sessionStorage.setItem(
+          'lecturas-para-todos-ruta',
+          '/' + location.pathname.slice(base.length) +
+            location.search +
+            location.hash
+        );
+
+        location.replace(base);
+      }
+    </script>
+  </head>
+
+  <body>
+    <p>Redirigiendo a Lecturas para Todos…</p>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+/* Tailwind CSS 4: variante dark activada manualmente desde React. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sin Preflight: se conservan los estilos nativos. */
+
+/* Estilos generales */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p {
+  line-height: 1.5;
+}

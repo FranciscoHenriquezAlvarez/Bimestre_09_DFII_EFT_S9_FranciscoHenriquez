@@ -1,0 +1,58 @@
+
+========== LECTURAS PARA TODOS ==========
+Sat Dec 19 22:35:21 -03 2026
+
+========== VERSIONES DEL ENTORNO ==========
+v24.21.0
+11.19.0
+
+========== VALIDACIÓN ESLINT ==========
+
+> lecturasparatodos-semana09@0.0.0 lint
+> eslint .
+
+OK: ESLint finalizado correctamente.
+
+========== AUDITORÍA DE DEPENDENCIAS ==========
+found 0 vulnerabilities
+
+========== COMPILACIÓN DE PRODUCCIÓN ==========
+
+> lecturasparatodos-semana09@0.0.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 724 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.53 kB │ gzip:   0.54 kB
+dist/assets/index-R3AlL-kl.css             17.15 kB │ gzip:   3.81 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js    0.77 kB │ gzip:   0.44 kB
+dist/assets/vendor-redux-CaFEgGxC.js       27.73 kB │ gzip:  10.37 kB
+dist/assets/vendor-router-B2MXXgvj.js      37.70 kB │ gzip:  13.48 kB
+dist/assets/index-BfNxCvDm.js              57.71 kB │ gzip:  12.41 kB
+dist/assets/vendor-react-C496XQym.js      217.83 kB │ gzip:  67.88 kB
+dist/assets/vendor-apollo-DWkmXvz4.js     330.21 kB │ gzip:  91.16 kB
+dist/assets/vendor-msw-BbsXtFAL.js        447.07 kB │ gzip: 166.95 kB
+
+✓ built in 400ms
+
+========== INSTRUMENTACIÓN EN PRODUCCIÓN ==========
+OK: producción sin indicadores de instrumentación.
+
+========== INSTRUMENTACIÓN DE COBERTURA ==========
+dist-coverage/assets/index-Djp-YVrx.js
+OK: instrumentación de cobertura presente.
+
+========== SOURCE MAPS EN PRODUCCIÓN ==========
+OK: producción sin source maps.
+
+========== RECURSOS DE PUBLICACIÓN ==========
+-rw-r--r-- 1 sandris sandris  646 Dec 19 22:35 dist/404.html
+-rw-r--r-- 1 sandris sandris  725 Dec 19 22:35 dist/favicon.svg
+-rw-r--r-- 1 sandris sandris 1.5K Dec 19 22:35 dist/index.html
+-rw-r--r-- 1 sandris sandris 9.5K Dec 19 22:35 dist/mockServiceWorker.js
+
+========== RESULTADO FINAL ==========
+VALIDACIONES DE CALIDAD APROBADAS.
