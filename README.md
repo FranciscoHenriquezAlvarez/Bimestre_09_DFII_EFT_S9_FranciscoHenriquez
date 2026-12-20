@@ -476,6 +476,29 @@ Las evidencias de responsividad se encuentran en:
 
 [Ver evidencias de diseño responsivo](./evidencias/11_responsividad/)
 
+### Compatibilidad entre navegadores
+
+Se realizó una validación manual comparativa en Microsoft Edge y Google Chrome, utilizando la aplicación en el entorno local de desarrollo. Las capturas muestran ambos navegadores simultáneamente, con resultados visuales y datos consistentes en los escenarios revisados.
+
+| Escenario verificado | Microsoft Edge | Google Chrome | Evidencia |
+|---|---|---|---|
+| Página de inicio e indicadores | Correcto | Correcto | [Captura](./evidencias/18_compatibilidad_navegadores/01_inicio_edge_chrome.png) |
+| Catálogo de libros y filtros visibles | Correcto | Correcto | [Captura](./evidencias/18_compatibilidad_navegadores/02_catalogo_edge_chrome.png) |
+| Detalle de libro y disponibilidad | Correcto | Correcto | [Captura](./evidencias/18_compatibilidad_navegadores/03_detalle_libro_edge_chrome.png) |
+| Detalle de libro en tema oscuro | Correcto | Correcto | [Captura](./evidencias/18_compatibilidad_navegadores/04_tema_oscuro_edge_chrome.png) |
+
+![Comparación de la página de inicio en Edge y Chrome](./evidencias/18_compatibilidad_navegadores/01_inicio_edge_chrome.png)
+
+![Comparación del catálogo en Edge y Chrome](./evidencias/18_compatibilidad_navegadores/02_catalogo_edge_chrome.png)
+
+![Comparación del detalle de libro en Edge y Chrome](./evidencias/18_compatibilidad_navegadores/03_detalle_libro_edge_chrome.png)
+
+![Comparación del tema oscuro en Edge y Chrome](./evidencias/18_compatibilidad_navegadores/04_tema_oscuro_edge_chrome.png)
+
+La comprobación manual complementa las pruebas automatizadas de Cypress ejecutadas en Google Chrome.
+
+[Ver evidencias de compatibilidad entre navegadores](./evidencias/18_compatibilidad_navegadores/)
+
 ---
 
 ## 16. Requisitos de instalación
@@ -953,6 +976,7 @@ Las evidencias se organizan por módulo funcional y etapa de validación.
 | [15_github_actions](./evidencias/15_github_actions/) | Integración continua |
 | [16_github_pages](./evidencias/16_github_pages/) | Publicación de la aplicación |
 | [17_calidad_codigo](./evidencias/17_calidad_codigo/) | ESLint, auditorías y compilación |
+| [18_compatibilidad_navegadores](./evidencias/18_compatibilidad_navegadores/) | Validación manual comparativa en Microsoft Edge y Google Chrome |
 
 ---
 
@@ -965,6 +989,8 @@ La implementación combina React, React Router, Redux Toolkit y Tailwind CSS con
 La estrategia de validación automatizada comprende 287 pruebas aprobadas, distribuidas entre Jest y Cypress, con resultados de cobertura superiores a los umbrales establecidos en la evaluación.
 
 La integración continua mediante GitHub Actions permite verificar automáticamente la calidad del código, las dependencias, las pruebas, la cobertura y la compilación de producción.
+
+La validación manual comparativa en Microsoft Edge y Google Chrome confirmó la consistencia visual y de los datos en la página de inicio, el catálogo y el detalle de libro, incluyendo la presentación en tema oscuro.
 
 La publicación mediante GitHub Pages proporciona acceso directo a la aplicación y facilita la revisión de sus funcionalidades.
 
